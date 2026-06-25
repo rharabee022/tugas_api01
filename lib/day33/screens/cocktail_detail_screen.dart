@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/cokctail_model.dart';
 
 class CocktailDetailScreen extends StatelessWidget {
@@ -9,14 +10,19 @@ class CocktailDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1E1E2C), // Tema latar belakang gelap elegan
+      backgroundColor: const Color.fromARGB(
+        255,
+        187,
+        128,
+        157,
+      ), // Tema latar belakang gelap elegan
       body: CustomScrollView(
         slivers: [
           // Bagian Header dengan Gambar Besar (SliverAppBar)
           SliverAppBar(
             expandedHeight: 350.0,
             pinned: true,
-            backgroundColor: const Color(0xFF1E1E2C),
+            backgroundColor: const Color.fromARGB(255, 155, 96, 118),
             iconTheme: const IconThemeData(color: Colors.white),
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
@@ -65,16 +71,26 @@ class CocktailDetailScreen extends StatelessWidget {
                 children: [
                   // Badge Kategori
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
-                      color: Colors.pinkAccent.withValues(alpha: 0.2),
+                      color: const Color.fromARGB(
+                        255,
+                        97,
+                        0,
+                        32,
+                      ).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.pinkAccent.withValues(alpha: 0.5)),
+                      border: Border.all(
+                        color: Colors.pinkAccent.withValues(alpha: 0.5),
+                      ),
                     ),
                     child: Text(
                       cocktail.strCategory.toUpperCase(),
                       style: const TextStyle(
-                        color: Colors.pinkAccent,
+                        color: Color.fromARGB(255, 255, 198, 217),
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.2,
                         fontSize: 12,
@@ -82,7 +98,7 @@ class CocktailDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  
+
                   // Bagian Resep / Cara Membuat
                   const Text(
                     "Cara Membuat",
@@ -99,10 +115,13 @@ class CocktailDetailScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
                     ),
                     child: Text(
-                      cocktail.strInstructions ?? "Tidak ada resep atau instruksi yang disediakan.",
+                      cocktail.strInstructions ??
+                          "Tidak ada resep atau instruksi yang disediakan.",
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white70,
