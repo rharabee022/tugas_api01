@@ -3,18 +3,19 @@ import 'package:flutter/material.dart';
 import 'day33/screens/cocktail_list_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const TugasApi01());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TugasApi01 extends StatelessWidget {
+  const TugasApi01({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
       home: const CocktailListScreen(),
     );
   }
