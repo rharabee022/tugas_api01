@@ -43,3 +43,21 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# --- TAMBAHAN KHUSUS KEAMANAN ---
+
+# File Rahasia Firebase
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+firebase_options.dart
+
+# File Environment (Variabel Rahasia / API Key)
+.env
+.env.*
+.env*
+
+# File Keystore (Rahasia untuk rilis aplikasi ke Play Store)
+*.jks
+*.keystore
+android/key.properties
